@@ -313,3 +313,10 @@ The **168,652.00** total information gain is distributed across all five operato
 
 - **Suggested GitHub Short Description:** `Higher-order signed graph topological invariants for functional connectomics: 727 BH-FDR biomarkers and 0.7164 nested CV ROC-AUC.`
 - **Suggested GitHub Topics:** `connectomics`, `neuroimaging`, `fmri`, `adhd`, `graph-theory`, `signed-networks`, `topological-data-analysis`, `information-theory`, `machine-learning`, `computational-neuroscience`
+
+## Acknowledgments & Usage Note
+This repository documents computational topology research conducted under the mentorship of Dr. Marangelie Criado-Marrero at the University of Florida (Department of Neuroscience). All figures, mathematical formulations, and interactive visualizations are shared for academic portfolio and educational inspection only; clinical cohort data and proprietary lab pipelines remain confidential under institutional data-use agreements.
+
+
+
+
