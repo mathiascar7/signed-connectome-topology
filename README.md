@@ -107,10 +107,11 @@ Here, $W_{ij}^{+}$ and $W_{ij}^{-}$ represent positive and negative functional c
 Signed triangle phase-conflict density:
 
 $$
-F_i = \frac{1}{\binom{N-1}{2}} \sum_{j < k,\; j,k \neq i} \mathbb{I}\!\left(W_{ij} W_{jk} W_{ki} < 0\right) \left(|W_{ij} W_{jk} W_{ki}|\right)^{1/3}
+F_i = \frac{1}{2}\sum_{\substack{j<k\\ j,k\neq i\\ W_{ij}W_{jk}W_{ki}<0}}
+\left|W_{ij}W_{jk}W_{ki}\right|
 $$
 
-Frustration quantifies local phase conflict in signed microcircuits by measuring the density and strength of inconsistent signed triangles incident on ROI $i$. Its consistent reduction in ADHD (d < 0 across all 200 ROIs) reflects loss of structured triadic coordination, a higher-order property that is not represented by individual edge weights.
+Frustration is half the sum of absolute three-edge products over negative-product triangles incident on ROI $i$; it has no binomial normalization or cube-root transform.
 
 ### Figure 8 — Triadic frustration
 
@@ -130,23 +131,29 @@ Inhibitory mass measures the cumulative negative signed load, or active inhibito
 
 ### 3. Local Antagonism (Aᵢ)
 
-Competitive excitatory–inhibitory coupling balance:
+Sum of the magnitudes of the five strongest incident negative edges:
 
 $$
-A_i = \frac{2 \left(\sum_{j \neq i} W_{ij}^{+}\right)\left(\sum_{j \neq i} W_{ij}^{-}\right)}{\sum_{j \neq i} |W_{ij}| + \varepsilon}
+A_i = \sum_{j\in \operatorname{Top}_5^{-}(i)} |W_{ij}|,
+\qquad
+\operatorname{Top}_5^{-}(i)=\operatorname*{arg\,top}_{j\neq i}^{\,5}\left(-W_{ij}\right)
 $$
 
-Local antagonism is high when positive and negative coupling jointly contribute substantial load around an ROI. It highlights regions mediating cross-network competition, such as Default Mode versus Task-Positive networks, rather than passively disconnected nodes. The small $\varepsilon>0$ stabilizes the normalization when total incident coupling is near zero. Its empirical cohort shift is shown in Figure 17, with regional family gain concentrations shown in Figure 16.
+Here $\operatorname{Top}_5^{-}(i)$ contains the five incident edges with the most negative weights (or fewer when fewer negative incident edges exist). No ratio or normalization is applied.
 
 ### 4. Dead-End Crash / Information Sinkhole (Sᵢ)
 
-Directional arrival-to-blockade asymmetry:
+Greedy positive-weight sink walk:
 
 $$
-S_i = \left(\sum_{j \neq i} W_{ji}^{+}\right) \cdot \frac{\sum_{k \neq i} W_{ik}^{-}}{\sum_{k \neq i} |W_{ik}| + \varepsilon}
+v_0(i)=i,\qquad
+v_{t+1}(i)=\operatorname*{arg\,max}_{u\notin\{v_0(i),\ldots,v_t(i)\},\,W^+_{v_t(i)u}>0}
+W^+_{v_t(i)u},
+\qquad
+S_i=\operatorname{pos\_strength}\!\left(v_{\mathrm{end}}(i)\right)
 $$
 
-This operator combines positive incoming signal with the fraction of outgoing coupling that is negative. It detects sinkhole hubs, such as `Region 66`, where strong excitatory input collides with inhibitory or effectively zero outbound pathways, a directional failure pattern that a static edge magnitude cannot express.
+The walk advances repeatedly to the unvisited positive neighbor with largest positive weight. It stops at $v_{\mathrm{end}}(i)$ when no positive unvisited neighbor remains, and $S_i$ is that terminal node's positive node strength (`pos_strength`).
 
 ### Figure 9 — Dead-end crash and information sinkholes
 
@@ -162,13 +169,17 @@ This operator combines positive incoming signal with the fraction of outgoing co
 
 ### 5. Kinetic Flow Deceleration (Dᵢ)
 
-Multi-hop routing detour penalty under primary hub attenuation:
+Greedy non-backtracking positive-edge drop sum after super-hub removal:
 
 $$
-D_i = \frac{1}{N-1} \sum_{j \neq i} \left(\ell_{\mathrm{detour}}(i, j) - \ell_{\mathrm{direct}}(i, j)\right)
+H=\{u:\operatorname{pos\_strength}(u)\geq Q_{0.95}
+(\operatorname{pos\_strength})\},\qquad
+w_t=W^+_{v_tv_{t+1}},
+\qquad
+D_i=\sum_{t=0}^{L-2}\max(0,w_t-w_{t+1})
 $$
 
-Deceleration measures the mean additional path length incurred when routing is diverted from a direct route by attenuation at primary hubs. It provides an orthogonal geometric axis (ρ = 0.21–0.27) that drives conditional nonlinear tree gain (21,546.96) despite a modest marginal linear shift (|d| = 0.0619). Its orthogonal geometry is quantified in Figure 15, and its conditional gain pattern is illustrated in Figure 13.
+First remove nodes in $H$, the top 5% super-hubs at or above the 95th percentile of positive node strength. Starting from ROI $i$, follow a greedy non-backtracking walk on remaining positive edges (up to 200 steps), choosing at each step a maximum-weight positive neighbor other than the immediately preceding node. If $v_0,\ldots,v_L$ are the visited nodes and $w_t=W^+_{v_tv_{t+1}}$, $D_i$ accumulates positive step-to-step edge-weight drops $\max(0,w_t-w_{t+1})$.
 
 ### Figure 11 — Kinetic flow deceleration
 
