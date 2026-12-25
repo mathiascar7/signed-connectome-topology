@@ -24,7 +24,7 @@ The full labeled audit covers **1,213 participants** (**382 controls**, **831 AD
 
 ## Study overview
 
-Each participant is represented by a signed functional-connectivity matrix over 200 cortical ROIs. Its 19,900 unique off-diagonal upper-triangular Pearson correlations form the raw edge feature space. The V16 audit evaluates five operators at every ROI, yielding 1,000 topological invariants:
+Each participant is represented by a signed functional-connectivity matrix over 200 anonymous, atlas-free cortical regions of interest (ROIs). Its 19,900 unique off-diagonal upper-triangular Pearson correlations form the raw edge feature space. The V16 audit evaluates five operators at every ROI, yielding 1,000 topological invariants:
 
 | Operator family | Network interpretation |
 | :--- | :--- |
