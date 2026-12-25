@@ -134,12 +134,12 @@ Inhibitory mass measures the cumulative negative signed load, or active inhibito
 Sum of the magnitudes of the five strongest incident negative edges:
 
 $$
-A_i = \sum_{j\in \operatorname{Top}_5^{-}(i)} |W_{ij}|,
+A_i = \sum_{j\in \mathrm{Top}_5^{-}(i)} |W_{ij}|,
 \qquad
-\operatorname{Top}_5^{-}(i)=\operatorname*{arg\,top}_{j\neq i}^{\,5}\left(-W_{ij}\right)
+\mathrm{Top}_5^{-}(i)=\mathrm{arg\,top}_{j\neq i}^{\,5}\left(-W_{ij}\right)
 $$
 
-Here $\operatorname{Top}_5^{-}(i)$ contains the five incident edges with the most negative weights (or fewer when fewer negative incident edges exist). No ratio or normalization is applied.
+Here $\mathrm{Top}_5^{-}(i)$ contains the five incident edges with the most negative weights (or fewer when fewer negative incident edges exist). No ratio or normalization is applied.
 
 ### 4. Dead-End Crash / Information Sinkhole (Sᵢ)
 
@@ -147,10 +147,10 @@ Greedy positive-weight sink walk:
 
 $$
 v_0(i)=i,\qquad
-v_{t+1}(i)=\operatorname*{arg\,max}_{u\notin\{v_0(i),\ldots,v_t(i)\},\,W^+_{v_t(i)u}>0}
+v_{t+1}(i)=\mathrm{arg\,max}_{u\notin\{v_0(i),\ldots,v_t(i)\},\,W^+_{v_t(i)u}>0}
 W^+_{v_t(i)u},
 \qquad
-S_i=\operatorname{pos\_strength}\!\left(v_{\mathrm{end}}(i)\right)
+S_i=\mathrm{pos\_strength}\!\left(v_{\mathrm{end}}(i)\right)
 $$
 
 The walk advances repeatedly to the unvisited positive neighbor with largest positive weight. It stops at $v_{\mathrm{end}}(i)$ when no positive unvisited neighbor remains, and $S_i$ is that terminal node's positive node strength (`pos_strength`).
@@ -172,8 +172,8 @@ The walk advances repeatedly to the unvisited positive neighbor with largest pos
 Greedy non-backtracking positive-edge drop sum after super-hub removal:
 
 $$
-H=\{u:\operatorname{pos\_strength}(u)\geq Q_{0.95}
-(\operatorname{pos\_strength})\},\qquad
+H=\{u:\mathrm{pos\_strength}(u)\geq Q_{0.95}
+(\mathrm{pos\_strength})\},\qquad
 w_t=W^+_{v_tv_{t+1}},
 \qquad
 D_i=\sum_{t=0}^{L-2}\max(0,w_t-w_{t+1})
