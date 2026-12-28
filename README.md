@@ -20,7 +20,6 @@ The full labeled audit covers **1,213 participants** (**382 controls**, **831 AD
 - [Nested cross-validation architecture](#nested-cross-validation-architecture)
 - [Interactive LINEAR_META_RISK_SCORE demo](https://mathiascar7.github.io/signed-connectome-topology/)
 - [Reproducibility artifacts](#reproducibility-artifacts)
-- [Repository metadata](#repository-metadata)
 
 ## Study overview
 
@@ -319,11 +318,6 @@ The **168,652.00** total information gain is distributed across all five operato
 - [`features_audit/table02_v16_family_physics_and_gain_summary.csv`](features_audit/table02_v16_family_physics_and_gain_summary.csv) — aggregate statistics, multiple-testing survival, and information gain by operator family.
 - [`features_audit/audit_summary_v16_topological_breakthrough.json`](features_audit/audit_summary_v16_topological_breakthrough.json) — machine-readable global audit results and top 10 invariants by information gain.
 - [`data_audit/README_FIGURES.md`](data_audit/README_FIGURES.md) — baseline raw-edge figure descriptions and audited values.
-
-## Repository metadata
-
-- **Suggested GitHub Short Description:** `Higher-order signed graph topological invariants for functional connectomics: 727 BH-FDR biomarkers and 0.7164 nested CV ROC-AUC.`
-- **Suggested GitHub Topics:** `connectomics`, `neuroimaging`, `fmri`, `adhd`, `graph-theory`, `signed-networks`, `topological-data-analysis`, `information-theory`, `machine-learning`, `computational-neuroscience`
 
 ## Acknowledgments & Usage Note (IMPORTANT)
 This repository documents computational topology research conducted under the mentorship of Dr. Marangelie Criado-Marrero at the University of Florida (Department of Neuroscience). All figures, mathematical formulations, and interactive visualizations are shared for academic portfolio and educational inspection only; clinical cohort data and proprietary lab pipelines remain confidential under institutional data-use agreements.
